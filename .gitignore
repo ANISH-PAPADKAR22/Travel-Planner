@@ -28,3 +28,5 @@ dist-ssr
 .env
 
 Travel_Planner_Project_Handoff.txt
+
+*.docx
