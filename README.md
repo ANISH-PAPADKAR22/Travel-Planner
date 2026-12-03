@@ -1,4 +1,4 @@
-Markdown
+﻿Markdown
 # Personalized Travel Itinerary Planner
 
 An AI-powered full-stack travel planner built with **React (Vite)**, **Vercel Serverless Functions**, and the **Google Gemini API** (`gemini-3.5-flash-lite`). It generates structured day-by-day local itineraries with realistic INR budget breakdowns, enforces budget constraints server-side, and lets users save trips locally in their browser.
@@ -10,7 +10,7 @@ An AI-powered full-stack travel planner built with **React (Vite)**, **Vercel Se
 
 ## Key Features
 
-- **Structured Day-by-Day Itineraries:** Generates Morning, Afternoon, and Evening activities, daily local food picks with dish and venue suggestions, practical travel tips, and seasonal packing checklists tailored to destination, duration (1–7 days), interests, and travel style (`Budget`, `Balanced`, `Luxury`).
+- **Structured Day-by-Day Itineraries:** Generates Morning, Afternoon, and Evening activities, daily local food picks with dish and venue suggestions, practical travel tips, and seasonal packing checklists tailored to destination, duration (1â€“7 days), interests, and travel style (`Budget`, `Balanced`, `Luxury`).
 - **Strict JSON Schema & INR Math Reconciliation:** Uses Gemini's `responseSchema` in JSON mode and recomputes `activities` and `estimatedTotalCost` server-side from line items so totals always reconcile accurately.
 - **Budget Guardrails (`HTTP 422`):** Automatically retries once if a generated plan exceeds the user's local budget and returns a clear warning when a budget is unrealistic for the requested destination and duration.
 - **Zero-Auth Local Persistence:** Save, reopen, delete, and copy full itineraries to the clipboard using browser `localStorage`.
@@ -28,16 +28,16 @@ An AI-powered full-stack travel planner built with **React (Vite)**, **Vercel Se
 ## Screenshots
 
 ### 1. Trip Planner Input Form
-![Trip Planner Form](screenshots/First.png)
+![Trip Planner Form](Screenshots/First.png)
 
 ### 2. INR Budget Breakdown & Day 1 Itinerary
-![Budget Breakdown and Day 1](screenshots/Second.png)
+![Budget Breakdown and Day 1](Screenshots/Second.png)
 
 ### 3. Day 2 Activities & Local Food Pick
-![Day 2 Itinerary](screenshots/Third.png)
+![Day 2 Itinerary](Screenshots/Third.png)
 
 ### 4. Day 3 Itinerary & Packing Tips
-![Day 3 and Packing Tips](screenshots/Fourth.png)
+![Day 3 and Packing Tips](Screenshots/Fourth.png)
 
 ---
 
@@ -80,7 +80,7 @@ Key technical takeaways from building and deploying the **Personalized Travel It
 - **Solution:** Used Gemini's `responseSchema` with `responseMimeType: "application/json"` to guarantee structure, then wrote deterministic server-side reconciliation in `api/itinerary.js` to sum all activity costs and recompute `estimatedTotalCost = stay + food + transport + activities`.
 
 ## 2. Enforcing Budget Constraints Deterministically
-- **Problem:** Prompt instructions alone ("stay under ₹15,000") can still yield over-budget plans for expensive cities or luxury styles.
+- **Problem:** Prompt instructions alone ("stay under â‚¹15,000") can still yield over-budget plans for expensive cities or luxury styles.
 - **Solution:** Implemented a two-step server guardrail: if the first response exceeds the user's budget, the backend retries once with explicit feedback on the overrun; if it still cannot fit the budget, it returns `HTTP 422` with a clear explanation instead of silently showing an invalid plan.
 
 ## 3. Model Availability & Fallback Configuration
