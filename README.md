@@ -1,103 +1,93 @@
+Markdown
 # Personalized Travel Itinerary Planner
 
-An AI-powered web app that creates personalized, day-wise travel itineraries based on a traveller's destination, trip length, budget, start date, interests, and preferred travel style.
+An AI-powered full-stack travel planner built with **React (Vite)**, **Vercel Serverless Functions**, and the **Google Gemini API** (`gemini-3.5-flash-lite`). It generates structured day-by-day local itineraries with realistic INR budget breakdowns, enforces budget constraints server-side, and lets users save trips locally in their browser.
 
-**Live demo:** [Add your Vercel deployment URL]  
-**GitHub repository:** [Add your repository URL]
+**Live Demo:** [https://travlerplanner.vercel.app](https://travlerplanner.vercel.app)  
+**Repository:** [https://github.com/ANISH-PAPADKAR22/Travel-Planner](https://github.com/ANISH-PAPADKAR22/Travel-Planner)
 
-## Problem
+---
 
-Planning a trip often means researching attractions, local food, activities, transport, and costs across multiple websites. Generic travel suggestions may also fail to match a person's budget, interests, or travel style. This can make the planning process time-consuming and confusing.
+## Key Features
 
-## Solution
+- **Structured Day-by-Day Itineraries:** Generates Morning, Afternoon, and Evening activities, daily local food picks with dish and venue suggestions, practical travel tips, and seasonal packing checklists tailored to destination, duration (1–7 days), interests, and travel style (`Budget`, `Balanced`, `Luxury`).
+- **Strict JSON Schema & INR Math Reconciliation:** Uses Gemini's `responseSchema` in JSON mode and recomputes `activities` and `estimatedTotalCost` server-side from line items so totals always reconcile accurately.
+- **Budget Guardrails (`HTTP 422`):** Automatically retries once if a generated plan exceeds the user's local budget and returns a clear warning when a budget is unrealistic for the requested destination and duration.
+- **Zero-Auth Local Persistence:** Save, reopen, delete, and copy full itineraries to the clipboard using browser `localStorage`.
 
-The Personalized Travel Itinerary Planner collects a traveller's preferences through a simple form and uses the Google Gemini API to generate a structured itinerary. The result is displayed in an easy-to-follow, day-wise format, with activities, food suggestions, estimated costs, a budget breakdown, daily tips, and packing tips.
-
-The generated costs are planning estimates in INR, not live prices or confirmed bookings.
+---
 
 ## Tech Stack
 
-- **Frontend:** React with Vite
-- **Styling:** CSS
-- **Backend:** Vercel Serverless Function (Node.js)
-- **AI:** Google Gemini API
-- **Deployment:** Vercel
-- **Version control:** Git and GitHub
-- **Browser storage:** localStorage, if the optional saved-trips feature is enabled
+- **Frontend:** React, Vite, Plain CSS (`src/App.jsx`, `src/App.css`)
+- **Backend:** Vercel Serverless Function (`api/itinerary.js` using native Node `fetch`)
+- **AI Model:** Google Gemini API (`gemini-3.5-flash-lite`)
 
-## How It Works
-
-1. The user enters a destination and trip duration.
-2. The user can add a budget, start date, interests, and travel style.
-3. The React frontend sends these details as a JSON `POST` request to `/api/itinerary`.
-4. The Vercel serverless function reads the Gemini API key from an environment variable and sends the trip details to Gemini with instructions and a defined JSON response structure.
-5. Gemini returns the itinerary as JSON.
-6. The backend parses the response and sends it to the frontend.
-7. React displays the result as day-wise cards, including activities, food suggestions, estimated costs, tips, and packing tips.
-
-The API key is kept on the server and should not be committed to the GitHub repository.
-
-## Run Locally
-
-### Prerequisites
-
-- Node.js (LTS)
-- npm
-- Git
-- A Google Gemini API key
-- A Vercel account and Vercel CLI for running the serverless API locally
-
-### Setup
-
-1. Clone the repository and open the project folder:
-
-   ```bash
-   git clone [YOUR_GITHUB_REPOSITORY_URL]
-   cd travel-itinerary-planner
-   ```
-
-2. Install the dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env.local` file in the project root and add your Gemini API key:
-
-   ```env
-   GEMINI_API_KEY=your_gemini_api_key
-   ```
-
-   Keep `.env.local` out of Git. Do not publish or share your API key.
-
-4. Run the application with Vercel's local development environment so that the `/api/itinerary` serverless function is available:
-
-   ```bash
-   npx vercel dev
-   ```
-
-5. Open the local URL shown in the terminal.
-
-**Frontend-only preview:** You can also run `npm run dev` to preview the Vite frontend. The itinerary-generation API route requires the Vercel development environment described above.
+---
 
 ## Screenshots
 
-Add 2–3 screenshots of the application here, such as:
+### 1. Trip Planner Input Form
+![Trip Planner Form](screenshots/First.png)
 
-- The trip preference form
-- A generated itinerary showing the day-wise cards
-- The budget breakdown and packing tips
+### 2. INR Budget Breakdown & Day 1 Itinerary
+![Budget Breakdown and Day 1](screenshots/Second.png)
 
-## Future Scope
+### 3. Day 2 Activities & Local Food Pick
+![Day 2 Itinerary](screenshots/Third.png)
 
-- Add a map view to show the locations and route for each day.
-- Allow users to export their itinerary as a PDF.
-- Explore live price and travel information integrations.
-- Add user accounts so travellers can manage trips across sessions.
-- Improve itinerary recommendations with more detailed travel preferences.
+### 4. Day 3 Itinerary & Packing Tips
+![Day 3 and Packing Tips](screenshots/Fourth.png)
 
-## Security Notes
+---
 
-- Store `GEMINI_API_KEY` in local environment variables or Vercel Environment Variables.
-- Never commit `.env.local` or expose the API key in frontend code.
-- Treat generated costs as estimates; the application does not make bookings or guarantee live prices.
+## Local Setup & Running
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/ANISH-PAPADKAR22/Travel-Planner.git](https://github.com/ANISH-PAPADKAR22/Travel-Planner.git)
+   cd Travel-Planner
+Install dependencies:
+
+Bash
+npm install
+Configure environment variables:
+Create a .env.local file in the project root:
+
+Code snippet
+GEMINI_API_KEY=your_google_ai_studio_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+Start the local full-stack dev server:
+
+Bash
+npx vercel dev
+Open http://localhost:3000 in your browser.
+
+
+---
+
+### 3. Separate `LEARNINGS.md` (Copy-Paste Ready)
+
+Save this as **`LEARNINGS.md`** in `D:\HACKATHON + PROJECTS\PROJECTS\Travel Planner\LEARNINGS.md`:
+
+```markdown
+# Project Learnings & Architecture Notes
+
+Key technical takeaways from building and deploying the **Personalized Travel Itinerary Planner** for the FutureSkills Gen AI with Google Cloud hackathon.
+
+## 1. Never Trust LLM Arithmetic Blindly
+- **Problem:** LLMs frequently miscalculate sums across nested JSON objects (e.g., individual activity costs not matching the category total or overall trip total).
+- **Solution:** Used Gemini's `responseSchema` with `responseMimeType: "application/json"` to guarantee structure, then wrote deterministic server-side reconciliation in `api/itinerary.js` to sum all activity costs and recompute `estimatedTotalCost = stay + food + transport + activities`.
+
+## 2. Enforcing Budget Constraints Deterministically
+- **Problem:** Prompt instructions alone ("stay under ₹15,000") can still yield over-budget plans for expensive cities or luxury styles.
+- **Solution:** Implemented a two-step server guardrail: if the first response exceeds the user's budget, the backend retries once with explicit feedback on the overrun; if it still cannot fit the budget, it returns `HTTP 422` with a clear explanation instead of silently showing an invalid plan.
+
+## 3. Model Availability & Fallback Configuration
+- **Problem:** Hardcoding a preview or overloaded model alias (`gemini-flash-latest`) caused upstream `503` high-demand errors during peak traffic.
+- **Solution:** Externalized the model ID into an environment variable (`GEMINI_MODEL=gemini-3.5-flash-lite`) so the active model can be swapped in Vercel Dashboard without modifying or redeploying application code.
+
+## 4. Serverless Environment & Build Hygiene
+- **Vercel CLI & `.env` loading:** Local serverless functions under `vercel dev` require clean single-line ASCII/UTF-8 `.env` / `.env.local` files without trailing whitespace or BOM characters.
+- **Package Manager Alignment:** Adding `vercel.json` with explicit `npm install` and `npm run build` commands prevented Vercel from defaulting to `yarn` in a `package-lock.json` repository.
+- **Zero-Backend Persistence:** Using browser `localStorage` for saved itineraries kept the architecture fast, stateless, and free of database/auth overhead for a 48-hour hackathon build.
