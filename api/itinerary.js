@@ -4,7 +4,12 @@ export const config = { maxDuration: 60 };
 const STYLES = ['Backpacker', 'Budget', 'Balanced', 'Luxury'];
 const INTERESTS = ['Beaches', 'Food', 'Culture', 'Adventure', 'Nightlife', 'Nature', 'Shopping', 'History'];
 const SLOTS = ['Morning', 'Afternoon', 'Evening'];
-const MIN_BUDGET_PER_DAY = 300; // INR. Below this no real plan is possible; reject instead of letting the model lie.
+const MIN_BUDGET_PER_DAY = {
+  Backpacker: 500,
+  Budget: 1200,
+  Balanced: 3000,
+  Luxury: 12000,
+};
 const MAX_ATTEMPTS = 2;
 const TOTAL_TIME_MS = 55000; // stay under maxDuration
 
@@ -25,7 +30,8 @@ BUDGET MATH (this is checked by code; wrong arithmetic gets your answer rejected
 - budgetBreakdown.transport covers local transport only (airport/station transfers, metro, buses, autos, cabs, day-trip transfers).
 - estimatedTotalCost MUST equal stay + food + transport + activities.
 - Flights, trains or buses TO and FROM the destination are NOT included. Do not add them.
-- If a total budget is given: estimatedTotalCost MUST NOT exceed it. Aim for 80 to 100 percent of it. A bigger budget does not mean you must spend it all; a smaller one means you must cut, not exceed.
+- Never price paid experiences, private transfers, chauffeurs, museums, observation decks, or ticketed attractions as 0 INR. Only genuinely free public spaces (public parks, beaches, street walks, free temple grounds) may have estimatedCost: 0.
+- If a total budget is given: estimatedTotalCost MUST NOT exceed it. Aim for 80 to 100 percent of it. Do NOT artificially set paid items to 0 INR just to squeeze an unrealistic luxury/multi-day trip into a small budget.
 - If no budget is given, use realistic mid-range costs for the chosen travel style.
 - Costs are planning estimates. Never claim bookings, availability or live prices.
 
@@ -102,7 +108,7 @@ const money = (v) => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 
-const inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+const inr = (n) => '\u20B9' + Number(n).toLocaleString('en-IN');
 
 function readBody(req) {
   let b = req.body;
@@ -122,19 +128,10 @@ function validateInput(body) {
   if (!destination || !Number.isFinite(rawDays)) {
     return { error: 'Destination and number of days are required.' };
   }
-  const days = Math.min(Math.max(rawDays, 1), 7);
-
-  let budget = null;
-  if (body.budget !== undefined && body.budget !== null && body.budget !== '') {
-    const b = Number(body.budget);
-    if (!Number.isFinite(b) || b <= 0 || b > 100000000) {
-      return { error: 'Budget must be a positive number in INR.' };
-    }
-    budget = Math.round(b);
-    if (budget < days * MIN_BUDGET_PER_DAY) {
-      return { error: `Budget is too low for ${days} day(s). Use at least ${inr(days * MIN_BUDGET_PER_DAY)}.` };
-    }
+  if (rawDays < 1 || rawDays > 7) {
+    return { error: 'Days must be between 1 and 7.' };
   }
+  const days = rawDays;
 
   let startDate = null;
   let month = null;
@@ -153,6 +150,21 @@ function validateInput(body) {
     : [];
   const style = clean(body.travelStyle, 20);
   const travelStyle = STYLES.includes(style) ? style : 'Balanced';
+
+  let budget = null;
+  if (body.budget !== undefined && body.budget !== null && body.budget !== '') {
+    const b = Number(body.budget);
+    if (!Number.isFinite(b) || b <= 0 || b > 100000000) {
+      return { error: 'Budget must be a positive number in INR.' };
+    }
+    budget = Math.round(b);
+    const minTotal = days * (MIN_BUDGET_PER_DAY[travelStyle] || 1200);
+    if (budget < minTotal) {
+      return {
+        error: `Budget is too low for a ${days}-day ${travelStyle} trip. Use at least ${inr(minTotal)} or choose a lower travel style.`,
+      };
+    }
+  }
 
   return { value: { destination, days, budget, startDate, month, interests, travelStyle } };
 }
