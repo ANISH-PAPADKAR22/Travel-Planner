@@ -17,8 +17,8 @@ const STORAGE_KEY = 'saved_travel_itineraries_v1';
 
 const formatINR = (amount) => {
   const num = Number(amount);
-  if (!Number.isFinite(num)) return '₹0';
-  return '₹' + Math.round(num).toLocaleString('en-IN');
+  if (!Number.isFinite(num)) return '\u20B90';
+  return '\u20B9' + Math.round(num).toLocaleString('en-IN');
 };
 
 export default function App() {
@@ -319,6 +319,10 @@ export default function App() {
                   <span className="stat-value">{formatINR(breakdown.activities)}</span>
                 </div>
               </div>
+
+              <p className="disclaimer-note" style={{ marginTop: '12px', marginBottom: '12px' }}>
+                Stay and Local Transit are trip-wide totals; Activities and Featured Meals are itemized below per day.
+              </p>
 
               <div className="action-bar">
                 <button type="button" className="btn-secondary" onClick={handleSaveTrip}>
