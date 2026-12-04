@@ -4,6 +4,8 @@ An AI-powered full-stack travel planner built with **React (Vite)**, **Vercel Se
 
 **Live Demo:** [https://travlerplanner.vercel.app](https://travlerplanner.vercel.app)
 
+> **Architecture Note:** Built with Vercel Serverless Functions and Google Gemini to align with the Google Cloud Gen AI track, using zero-auth browser `localStorage` instead of an external database to keep persistence lightweight and fast.
+
 ---
 
 ## Key Features
