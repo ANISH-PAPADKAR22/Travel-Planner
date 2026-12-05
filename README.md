@@ -1,4 +1,4 @@
-﻿# Personalized Travel Itinerary Planner
+# Personalized Travel Itinerary Planner
 
 An AI-powered full-stack travel planner built with **React (Vite)**, **Vercel Serverless Functions**, and the **Google Gemini API** (`gemini-3.5-flash-lite`). It generates structured day-by-day local itineraries with realistic INR budget breakdowns, enforces budget constraints server-side, and lets users save trips locally in their browser.
 
@@ -63,3 +63,10 @@ An AI-powered full-stack travel planner built with **React (Vite)**, **Vercel Se
        npx vercel dev
 
    Open `http://localhost:3000` in your browser.
+---
+
+## Known Limitations & Budget Scope
+
+- **Planning Estimates Only:** Stay and Local Transit are trip-level LLM estimates (not live booking rates), while Activities and Featured Meals are itemized per day and deterministically summed server-side.
+- **Target Utilization:** The 80–100% budget utilization guideline is prompt-enforced; hard validation rejects trips below per-style daily minimums (HTTP 400) or over the user's total budget ceiling (HTTP 422).
+- **Local-Only Persistence:** Saved itineraries are stored in browser localStorage and are tied to the current device/browser.
